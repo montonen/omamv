@@ -779,6 +779,13 @@ mod tests {
     }
 
     #[test]
+    fn a_picture_source_keeps_only_addresses_that_are_safe() {
+        let html = md("<picture><source srcset=\"javascript:alert(1) 2x\"><source srcset=\"a.png, b.png 2x\"><img src=\"a.png\"></picture>");
+        assert!(!html.contains("javascript:"), "{html}");
+        assert!(html.contains(r#"srcset="a.png, b.png 2x""#), "{html}");
+    }
+
+    #[test]
     fn a_forged_token_stays_text() {
         let html = md("OMAMV0000000000000000X0Z and ```rust\nfn x(){}\n```");
         assert!(html.contains("OMAMV0000000000000000X0Z"));
